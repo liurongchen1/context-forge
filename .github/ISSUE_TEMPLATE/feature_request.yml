@@ -1,0 +1,59 @@
+name: Feature or measurement proposal
+description: Propose a change, or a measurement that would change a decision
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project decides by measurement, so the most useful proposals are
+        the ones that come with a way to check them. A counter-example to a
+        documented claim is the single most valuable kind of report —
+        [ROADMAP.md](../blob/main/ROADMAP.md) lists four approaches that were
+        tried and rejected, and re-opening one just needs new evidence.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve
+      description: Describe the situation, not the solution. What are you doing when this hurts?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+    validations:
+      required: true
+
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Do you have a measurement?
+      description: |
+        Not required, but it changes the conversation. The noise floor is about
+        ±2 points at the overall level, and the independent unit is the
+        conversation rather than the question — see `benchmarks/README.md`.
+      options:
+        - "Yes — I ran an evaluation and can share the command and result"
+        - "Yes — I can produce a counter-example to a documented claim"
+        - "No — this is a hypothesis I have not tested"
+        - "No — this is about ergonomics or documentation, not behaviour"
+    validations:
+      required: true
+
+  - type: textarea
+    id: measurement
+    attributes:
+      label: The measurement, if you have one
+      description: Command, dataset shape, result — enough for someone else to repeat it.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: offering
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - label: I would be willing to open a pull request
+        - label: I would need help getting started

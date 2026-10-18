@@ -3,6 +3,23 @@
 Notable changes to this project. Version numbers follow the published
 distribution versions on PyPI.
 
+## Unreleased
+
+### Added
+
+- **Project governance files**, which the repository was missing:
+  `CONTRIBUTING.md` (what is worth contributing, how to verify it),
+  `GOVERNANCE.md` (who decides, how, and within what time you should expect a
+  reply), `CODE_OF_CONDUCT.md`, `SECURITY.md` (including the rule about
+  anonymising conversation data before sharing it), `ROADMAP.md` (what is
+  committed **and what was measured and rejected**), `DEPENDENCIES.md` (licenses
+  verified against package metadata and the GitHub license API), and issue/PR
+  templates.
+
+  Written to describe what actually happens — one maintainer with release
+  authority, no CLA, no committee — rather than to describe a governance
+  structure that does not exist yet.
+
 ## 0.5.0 — 2026-10-15
 
 One behaviour change, and it is the point of the release: **user turns can now

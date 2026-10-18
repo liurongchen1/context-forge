@@ -431,9 +431,18 @@ print(report.summary())
 
 ## 参与贡献
 
-按价值排序：其他框架的适配器（AutoGen、CrewAI）、给 `benchmarks/` 加一层语义
-判分（当前的字面子串指标测不出 LLM 流水线的价值）、代码级细节的更好处理、
-中文/英文之外的表达规范化映射。
+开发流程、验证要求与评审预期见 [CONTRIBUTING.md](CONTRIBUTING.md)；决策方式、
+维护者职责与响应时限见 [GOVERNANCE.md](GOVERNANCE.md)；已承诺与明确不做的方向见
+[ROADMAP.md](ROADMAP.md)。
+
+这个项目有一条不太一样的规则：**文档里的每个数字都必须有对应的可复现命令**。
+所以带反例来的贡献最有价值——如果你在自己的数据上跑不出 README 里的结论，
+那是对"结论"的 bug 报告。被实测否证的做法会写进仓库而不是删掉
+（[`benchmarks/README.md`](benchmarks/README.md) 里现在记着四条）。
+
+按价值排序的其他方向：其他框架的适配器（AutoGen、CrewAI）、给 `benchmarks/`
+加一层语义判分（当前的字面子串指标测不出 LLM 流水线的价值）、代码级细节的更好
+处理、中文/英文之外的表达规范化映射。
 
 ## 许可证
 

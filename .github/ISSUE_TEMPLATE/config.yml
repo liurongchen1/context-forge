@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question about how it behaves
+    url: https://github.com/liurongchen1/shenlun-forge/blob/main/docs/faq.md
+    about: The FAQ answers the common ones — degradation without a key, over-budget results, which strategy to pick, and the token count that surprises people.
+  - name: Security report
+    url: https://github.com/liurongchen1/shenlun-forge/blob/main/SECURITY.md
+    about: Do not open a public issue for a vulnerability. Use private reporting or email.
+  - name: How we decide what goes in
+    url: https://github.com/liurongchen1/shenlun-forge/blob/main/GOVERNANCE.md
+    about: Behaviour changes need a measurement behind them. This explains the rule and the response times.

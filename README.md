@@ -387,11 +387,23 @@ print(report.summary())
 
 ## 参与贡献 / Contributing
 
-按价值排序：其他框架的适配器（AutoGen、CrewAI）、给 `benchmarks/` 加一层语义判分、
-代码级细节的更好处理、中文/英文之外的表达规范化映射。
+开发流程与评审预期见 [CONTRIBUTING.md](CONTRIBUTING.md)，决策方式与响应时限见
+[GOVERNANCE.md](GOVERNANCE.md)，已承诺与明确不做的方向见 [ROADMAP.md](ROADMAP.md)。
+依赖与许可证清单见 [DEPENDENCIES.md](DEPENDENCIES.md)。
 
-Most useful: adapters for other frameworks, a semantic scoring pass for `benchmarks/`,
-better handling of code-level detail, and normalisation maps beyond Chinese/English.
+这个项目有一条不太一样的规则：**文档里的每个数字都必须有可复现的命令**。所以带反例
+来的贡献最有价值——在你自己数据上跑不出 README 的结论，就是对我们结论的 bug 报告。
+被实测否证的做法写进仓库而不是删掉（`benchmarks/README.md` 里现在记着四条）。
+
+其他方向按价值排序：其他框架的适配器（AutoGen、CrewAI）、给 `benchmarks/` 加一层
+语义判分、代码级细节的更好处理、中文/英文之外的表达规范化映射。
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the process, [GOVERNANCE.md](GOVERNANCE.md)
+for how decisions are made and within what time you should expect a reply, and
+[ROADMAP.md](ROADMAP.md) for what is committed and what is deliberately not being
+built. One rule is unusual here: **every number in the documentation must have a
+command that reproduces it**, so a reproducible counter-example is the most
+valuable contribution there is.
 
 ## 许可证 / License
 
