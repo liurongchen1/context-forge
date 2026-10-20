@@ -19,3 +19,12 @@ benchmarks/*.json
 # Local submission materials — kept out of the public repository
 docs/competition/
 scripts/build_submission_pdf.py
+
+# Local private assets and credentials
+paper_data/private/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets/

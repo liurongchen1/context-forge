@@ -441,5 +441,3 @@ Tasks/Timeline场景中LLMLingua（70.0%）反而优于ShenlunForge（20.0%）�
 [27] HICS: Hierarchical clustering with semantic indexing for context management[R/OL]. 2026.
 
 [28] NEXUSSUM: A unified framework for text compression and summarization[R/OL]. arXiv:2505.24575, 2025.
-
-

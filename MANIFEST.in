@@ -17,4 +17,10 @@ recursive-include benchmarks *.py *.md *.json
 recursive-include tests *.py
 recursive-include scripts *.py *.sh
 
+# Keep private/local-only material out of the source distribution.
+prune docs/competition
+prune experiments
+prune paper_data
+exclude scripts/build_submission_pdf.py
+
 global-exclude __pycache__ *.py[cod] .DS_Store
