@@ -11,6 +11,10 @@ field — kept indices, token counts, dropped counts, `userProtection`,
 `passthrough`, `overBudget`. One vector has a documented one-character
 difference in the rendered text; see below.
 
+`OpenAiCompatibleClient` is also in place: it talks to any OpenAI-compatible
+endpoint through the JDK's own HTTP client, so supporting the LLM path costs no
+runtime dependency beyond the JSON library.
+
 ## Build and test
 
 Requires JDK 17+ (developed against 26, compiled with `--release 17`).
@@ -56,7 +60,10 @@ alike when trimming to fit, and the port now matches.
 
 ## Not yet ported
 
-- `acs` / `hcs` strategies (need an LLM client)
+- `acs` / `hcs` **pipeline** — the LLM client exists, but the
+  Analyze → Retrieve → Process → Format orchestration is not ported yet. The
+  Python implementation is ~1,170 lines across analyzer/processor/formatter;
+  the port will land as `0.2.0`.
 - embedding retrieval (needs an ONNX runtime and a model download)
 - evaluation tooling (use the Python `benchmarks/` — it is the reference)
 
