@@ -28,3 +28,6 @@ paper_data/private/
 *.key
 *.p12
 secrets/
+
+# Java build output
+java/target/
