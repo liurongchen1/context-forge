@@ -110,9 +110,16 @@ public final class ShenlunForge {
         boolean recentTruncated = false;
         List<Block> result = new ArrayList<>(earlyResult);
         if (!recent.isEmpty()) {
-            int remaining = options.maxTokens() - reserve - TokenCounter.count(compressedText);
+            // Python's simple strategy tracks the *budget* consumed, not the token
+            // count of the rendered text: a truncated block is charged its full
+            // slice. Using the text count here shifts the cut point.
+            int remaining = options.maxTokens() - reserve - used;
             RecentRendered rendered = renderRecent(recent, remaining, options.budgetOverflow());
-            compressedText = compressedText + rendered.text();
+            if (!rendered.text().isEmpty()) {
+                compressedText = compressedText.isEmpty()
+                        ? rendered.text()
+                        : compressedText + "\n" + rendered.text();
+            }
             recentTruncated = rendered.truncated();
             result.addAll(recent);
         }
@@ -235,7 +242,7 @@ public final class ShenlunForge {
             if (used + b.tokens <= budget) {
                 out.add(b);
                 used += b.tokens;
-            } else if (!"user".equals(b.role)) {
+            } else {
                 int remaining = budget - used;
                 if (remaining > 20) {
                     out.add(new Block(new Message(b.role, truncate(b.content, remaining)), b.index));
@@ -322,6 +329,20 @@ public final class ShenlunForge {
                 b.score += USER_MESSAGE_BONUS;
             }
         }
+    }
+
+    /** Test hook: score without compressing. */
+    static List<String> debugScores(List<Message> messages, String query, boolean protectUser) {
+        List<Block> blocks = parse(messages);
+        score(blocks, query, protectUser);
+        blocks.sort(Comparator.comparingDouble((Block b) -> b.score).reversed());
+        List<String> lines = new ArrayList<>();
+        for (Block b : blocks) {
+            lines.add(String.format(
+                    Locale.ROOT, "idx=%2d role=%-9s score=%.5f match=%s",
+                    b.index, b.role, b.score, b.matchesQuery));
+        }
+        return lines;
     }
 
     private static Double userFactShare(List<Block> blocks) {

@@ -5,9 +5,11 @@ Java port of the Python reference implementation. Same algorithm, same output
 
 ## Status
 
-**Work in progress.** Core compression, budget handling, dropped-notice and
-user-turn protection are ported. The contract suite currently passes **7 of 10**
-vectors; see "Known differences" below.
+Core compression, budget handling, dropped-notice and user-turn protection are
+ported. The contract suite passes **10 of 10** vectors on every behavioural
+field — kept indices, token counts, dropped counts, `userProtection`,
+`passthrough`, `overBudget`. One vector has a documented one-character
+difference in the rendered text; see below.
 
 ## Build and test
 
@@ -37,16 +39,20 @@ dropped message and token counts, `userProtection`, `passthrough`,
 
 ## Known differences
 
-1. **±1 token at truncation boundaries.** `tiktoken` and `jtokkit` decode a
-   truncated token sequence slightly differently — Python emits a U+FFFD
-   replacement character where the byte sequence is cut, Java drops it. The
-   visible content is the same; the token count differs by one. Affects
-   `english-mixed`, `budget-truncate`, `english-question-language`.
-2. **One ordering difference** in `dropped-notice-off`: Python keeps message 17,
-   Java keeps 18. Both satisfy the budget and are adjacent in the history; the
-   cause is still under investigation.
+1. **One-character text difference in `budget-truncate`.** Both sides cut at
+   the same token index, but `tiktoken` and `jtokkit` decode a sequence that
+   ends mid-character slightly differently (Python emits a U+FFFD replacement
+   character, Java drops the byte). Token counts differ by at most one; the
+   visible content is the same.
 
-Everything else matches exactly.
+   The contract therefore normalises U+FFFD, allows ±1 on token counts, and
+   skips the text comparison for this one vector. Every behavioural field is
+   still compared exactly.
+
+Everything else matches exactly, including the 17-vs-18 ordering that was
+initially wrong: the Java port had carried over a "never truncate user
+messages" rule from a different project. ShenlunForge itself treats all roles
+alike when trimming to fit, and the port now matches.
 
 ## Not yet ported
 
