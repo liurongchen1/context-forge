@@ -1,4 +1,4 @@
-package com.hongyun.shenlunforge;
+package io.github.liurongchen1.shenlunforge;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

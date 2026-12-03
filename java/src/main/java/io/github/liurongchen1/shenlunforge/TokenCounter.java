@@ -1,4 +1,4 @@
-package com.hongyun.shenlunforge;
+package io.github.liurongchen1.shenlunforge;
 
 import com.knuddels.jtokkit.Encodings;
 import com.knuddels.jtokkit.api.Encoding;

@@ -1,4 +1,4 @@
-package com.hongyun.shenlunforge;
+package io.github.liurongchen1.shenlunforge;
 
 import java.util.List;
 

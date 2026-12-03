@@ -1,4 +1,4 @@
-package com.hongyun.shenlunforge;
+package io.github.liurongchen1.shenlunforge;
 
 /**
  * Minimal LLM interface used by the {@code acs} strategy.

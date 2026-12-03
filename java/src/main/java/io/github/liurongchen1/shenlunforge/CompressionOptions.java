@@ -1,4 +1,4 @@
-package com.hongyun.shenlunforge;
+package io.github.liurongchen1.shenlunforge;
 
 /**
  * Compression settings, mirroring the Python {@code compress()} arguments.
